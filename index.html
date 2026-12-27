@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17122d">
+  <title>AETHERIA — Bonds of Destiny</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">✦ AETHERIA <small>BONDS OF DESTINY</small></div>
+    <div class="chapter">CHAPTER 1 · THE SHATTERED CROWN<br><span>GREENWHISPER TOWN</span></div>
+  </header>
+
+  <main class="dashboard">
+    <section class="panel hero-panel">
+      <div class="portrait arin-portrait"><span>ARIN</span></div>
+      <div class="hero-data">
+        <h2>Arin <small>Lv.<b id="level">1</b></small></h2>
+        <div class="stat">HP <b id="hpText">40/40</b></div><div class="bar"><i id="hpBar"></i></div>
+        <div class="stat">MP <b id="mpText">20/20</b></div><div class="bar mana"><i id="mpBar"></i></div>
+        <div class="stat">EXP <b id="expText">0/30</b></div><div class="bar exp"><i id="expBar"></i></div>
+        <div class="gold">◉ <b id="gold">120</b> G</div>
+      </div>
+    </section>
+
+    <section class="panel world-panel">
+      <div class="panel-heading">OVERWORLD <span>Greenwhisper Town</span></div>
+      <canvas id="world" width="640" height="360" aria-label="AETHERIA overworld map"></canvas>
+      <div class="controls">
+        <div class="dpad">
+          <button data-move="up">▲</button><button data-move="left">◀</button>
+          <button data-move="down">▼</button><button data-move="right">▶</button>
+        </div>
+        <div class="action-buttons"><button id="interact">TALK / INTERACT</button><button id="attack">ATTACK</button></div>
+      </div>
+      <p class="tip">Keyboard: WASD / Arrow keys · E interact · Space attack</p>
+    </section>
+
+    <section class="panel menu-panel">
+      <div class="panel-heading">MENU <span>MAIN</span></div>
+      <nav>
+        <button data-menu="Bag">🎒 Bag</button><button data-menu="Skills">✦ Skills</button>
+        <button data-menu="Status">♙ Status</button><button data-menu="Quest">▤ Quest</button>
+        <button data-menu="Relationship">♥ Relationship</button><button data-menu="Save">▣ Save</button>
+      </nav>
+      <div class="mini-arin"><div class="portrait arin-portrait"><span>ARIN</span></div><b>Arin · Swordsman</b><small>Greenwhisper Town</small></div>
+    </section>
+
+    <section class="panel dialogue-panel">
+      <div class="panel-heading">DIALOGUE <span>VISUAL NOVEL</span></div>
+      <div class="dialogue-content">
+        <div class="portrait serene-portrait"><span>SERENE</span></div>
+        <div class="speech"><b>Serene</b><p id="dialogue">Hehe! Arin, akhirnya kita sampai juga. Tempat ini indah, kan? ♡</p><button id="talk">Continue ▾</button></div>
+      </div>
+    </section>
+
+    <section class="panel battle-panel">
+      <div class="panel-heading">BATTLE <span>FIELD ENCOUNTER</span></div>
+      <div class="enemy"><div><b>Forest Slime</b><small>Lv. 1</small><div class="bar"><i id="enemyBar"></i></div></div><div class="slime"></div></div>
+      <div class="battle-actions"><button id="fight">Fight</button><button id="usePotion">Potion ×<span id="potions">2</span></button></div>
+      <small id="battleLog">A Green Slime is lurking nearby.</small>
+    </section>
+
+    <section class="panel inventory-panel">
+      <div class="panel-heading">INVENTORY <span>BAG</span></div>
+      <div class="tabs"><button class="selected">Items</button><button>Weapons</button><button>Armor</button><button>Key Items</button></div>
+      <div class="items">
+        <div>🧪<small>Potion ×<span id="potionCount">2</span></small></div><div>🍎<small>Apple ×3</small></div><div>🌿<small>Herb ×2</small></div><div>💎<small>Crystal ×0</small></div><div>🗝️<small>Key ×0</small></div>
+      </div>
+      <p class="item-desc"><b>Red Potion</b><br>Restores 20 HP to one ally.</p>
+    </section>
+
+    <section class="panel status-panel">
+      <div class="panel-heading">STATUS <span>CHARACTER</span></div>
+      <div class="status-content"><div class="portrait arin-portrait"><span>ARIN</span></div><div><b>Arin · Lv.<span id="level2">1</span></b><p>ATK <b id="atk">8</b>　 DEF <b id="def">4</b></p><p>Weapon: Traveler Sword</p><p>Armor: Cloth Tunic</p></div></div>
+    </section>
+
+    <section class="panel relationship-panel">
+      <div class="panel-heading">♥ RELATIONSHIP <span>DATING SIM</span></div>
+      <div class="relationship-content"><div class="portrait serene-portrait"><span>SERENE</span></div><div><b>Serene</b><small>Affection Lv. <span id="bondLevel">1</span></small><div class="hearts" id="hearts">♥♡♡♡♡</div><small id="bondText">Friendship · 10 / 100</small></div></div>
+      <button id="gift">Give a Potion · +8 affection</button>
+    </section>
+
+    <section class="panel quest-panel">
+      <div class="panel-heading">QUEST LOG <span>MAIN / SIDE</span></div>
+      <b>★ A New Friend</b><p id="questText">Meet Serene near the village fountain.</p>
+      <small>Reward: 30 EXP · 20 G</small>
+    </section>
+
+    <section class="panel map-panel">
+      <div class="panel-heading">WORLD MAP <span>AETHERIA</span></div>
+      <div class="island-map"><span class="pin">◆</span><span class="map-label">Greenwhisper</span></div>
+      <small>Whispering Woods · Unexplored</small>
+    </section>
+  </main>
+  <footer>AETHERIA · Original fantasy pixel RPG prototype · GitHub Pages build</footer>
+</div>
+<div class="modal" id="modal"><div class="modal-box"><h2 id="modalTitle">AETHERIA</h2><p id="modalText"></p><button id="modalClose">Close</button></div></div>
+<script src="game.js"></script>
+</body>
+</html>
