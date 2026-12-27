@@ -1,104 +1,75 @@
+
 <!doctype html>
-<html lang="ms">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#17122d">
-  <title>AETHERIA — Bonds of Destiny</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-<div class="app">
-  <header class="topbar">
-    <div class="brand">✦ AETHERIA <small>BONDS OF DESTINY</small></div>
-    <div class="chapter">CHAPTER 1 · THE SHATTERED CROWN<br><span>GREENWHISPER TOWN</span></div>
-  </header>
-
-  <main class="dashboard">
-    <section class="panel hero-panel">
-      <div class="portrait arin-portrait"><span>ARIN</span></div>
-      <div class="hero-data">
-        <h2>Arin <small>Lv.<b id="level">1</b></small></h2>
-        <div class="stat">HP <b id="hpText">40/40</b></div><div class="bar"><i id="hpBar"></i></div>
-        <div class="stat">MP <b id="mpText">20/20</b></div><div class="bar mana"><i id="mpBar"></i></div>
-        <div class="stat">EXP <b id="expText">0/30</b></div><div class="bar exp"><i id="expBar"></i></div>
-        <div class="gold">◉ <b id="gold">120</b> G</div>
-      </div>
-    </section>
-
-    <section class="panel world-panel">
-      <div class="panel-heading">OVERWORLD <span>Greenwhisper Town</span></div>
-      <canvas id="world" width="640" height="360" aria-label="AETHERIA overworld map"></canvas>
-      <div class="controls">
-        <div class="dpad">
-          <button data-move="up">▲</button><button data-move="left">◀</button>
-          <button data-move="down">▼</button><button data-move="right">▶</button>
-        </div>
-        <div class="action-buttons"><button id="interact">TALK / INTERACT</button><button id="attack">ATTACK</button></div>
-      </div>
-      <p class="tip">Keyboard: WASD / Arrow keys · E interact · Space attack</p>
-    </section>
-
-    <section class="panel menu-panel">
-      <div class="panel-heading">MENU <span>MAIN</span></div>
-      <nav>
-        <button data-menu="Bag">🎒 Bag</button><button data-menu="Skills">✦ Skills</button>
-        <button data-menu="Status">♙ Status</button><button data-menu="Quest">▤ Quest</button>
-        <button data-menu="Relationship">♥ Relationship</button><button data-menu="Save">▣ Save</button>
-      </nav>
-      <div class="mini-arin"><div class="portrait arin-portrait"><span>ARIN</span></div><b>Arin · Swordsman</b><small>Greenwhisper Town</small></div>
-    </section>
-
-    <section class="panel dialogue-panel">
-      <div class="panel-heading">DIALOGUE <span>VISUAL NOVEL</span></div>
-      <div class="dialogue-content">
-        <div class="portrait serene-portrait"><span>SERENE</span></div>
-        <div class="speech"><b>Serene</b><p id="dialogue">Hehe! Arin, akhirnya kita sampai juga. Tempat ini indah, kan? ♡</p><button id="talk">Continue ▾</button></div>
-      </div>
-    </section>
-
-    <section class="panel battle-panel">
-      <div class="panel-heading">BATTLE <span>FIELD ENCOUNTER</span></div>
-      <div class="enemy"><div><b>Forest Slime</b><small>Lv. 1</small><div class="bar"><i id="enemyBar"></i></div></div><div class="slime"></div></div>
-      <div class="battle-actions"><button id="fight">Fight</button><button id="usePotion">Potion ×<span id="potions">2</span></button></div>
-      <small id="battleLog">A Green Slime is lurking nearby.</small>
-    </section>
-
-    <section class="panel inventory-panel">
-      <div class="panel-heading">INVENTORY <span>BAG</span></div>
-      <div class="tabs"><button class="selected">Items</button><button>Weapons</button><button>Armor</button><button>Key Items</button></div>
-      <div class="items">
-        <div>🧪<small>Potion ×<span id="potionCount">2</span></small></div><div>🍎<small>Apple ×3</small></div><div>🌿<small>Herb ×2</small></div><div>💎<small>Crystal ×0</small></div><div>🗝️<small>Key ×0</small></div>
-      </div>
-      <p class="item-desc"><b>Red Potion</b><br>Restores 20 HP to one ally.</p>
-    </section>
-
-    <section class="panel status-panel">
-      <div class="panel-heading">STATUS <span>CHARACTER</span></div>
-      <div class="status-content"><div class="portrait arin-portrait"><span>ARIN</span></div><div><b>Arin · Lv.<span id="level2">1</span></b><p>ATK <b id="atk">8</b>　 DEF <b id="def">4</b></p><p>Weapon: Traveler Sword</p><p>Armor: Cloth Tunic</p></div></div>
-    </section>
-
-    <section class="panel relationship-panel">
-      <div class="panel-heading">♥ RELATIONSHIP <span>DATING SIM</span></div>
-      <div class="relationship-content"><div class="portrait serene-portrait"><span>SERENE</span></div><div><b>Serene</b><small>Affection Lv. <span id="bondLevel">1</span></small><div class="hearts" id="hearts">♥♡♡♡♡</div><small id="bondText">Friendship · 10 / 100</small></div></div>
-      <button id="gift">Give a Potion · +8 affection</button>
-    </section>
-
-    <section class="panel quest-panel">
-      <div class="panel-heading">QUEST LOG <span>MAIN / SIDE</span></div>
-      <b>★ A New Friend</b><p id="questText">Meet Serene near the village fountain.</p>
-      <small>Reward: 30 EXP · 20 G</small>
-    </section>
-
-    <section class="panel map-panel">
-      <div class="panel-heading">WORLD MAP <span>AETHERIA</span></div>
-      <div class="island-map"><span class="pin">◆</span><span class="map-label">Greenwhisper</span></div>
-      <small>Whispering Woods · Unexplored</small>
-    </section>
-  </main>
-  <footer>AETHERIA · Original fantasy pixel RPG prototype · GitHub Pages build</footer>
-</div>
-<div class="modal" id="modal"><div class="modal-box"><h2 id="modalTitle">AETHERIA</h2><p id="modalText"></p><button id="modalClose">Close</button></div></div>
-<script src="game.js"></script>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#17122d"><title>AETHERIA 0.3 — Bonds of Destiny</title><style>
+*{box-sizing:border-box}body{margin:0;padding:14px;background:radial-gradient(ellipse at top,#30234e,#0e1023 70%);color:#f8efff;font:14px system-ui,Arial}.shell{max-width:1050px;margin:auto}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.logo{font-weight:950;font-size:24px;letter-spacing:3px;color:#ffe3b5;text-shadow:2px 2px #70488e}.logo small{display:block;font-size:9px;letter-spacing:4px;color:#d7c6f2}.chapter{text-align:right;font-size:11px;color:#f7dda5}.chapter span{color:#cdbde8}.hud,.panel,.game-panel{border:2px solid #9675c5;outline:1px solid #e4c4ff33;border-radius:10px;background:linear-gradient(145deg,#292449,#15172f);box-shadow:0 5px 18px #0007,inset 0 0 0 1px #fff1}.hud{display:flex;align-items:center;gap:12px;padding:10px;margin-bottom:10px}.portrait{width:60px;height:70px;border:2px solid #b28bdb;border-radius:7px;background:radial-gradient(circle at 50% 35%,#f0c19b 0 15%,transparent 16%),linear-gradient(145deg,#5b6a96,#252044);display:flex;align-items:end;justify-content:center;font-size:9px;font-weight:bold;padding-bottom:4px}.stats{flex:1}.stats>b{display:block;margin-bottom:5px}.stats label{display:flex;justify-content:space-between;font-size:10px;color:#ddd0ee}.bar{height:8px;background:#080e20;border:1px solid #76658d;border-radius:8px;overflow:hidden;margin:3px 0 5px}.bar i{display:block;width:100%;height:100%;background:linear-gradient(90deg,#36c875,#a3ef8d)}.bar.mp i{background:linear-gradient(90deg,#328ce9,#91dcff)}.bar.xp i{background:linear-gradient(90deg,#9361d8,#e0aaff)}.gold{color:#ffe39a;font-weight:bold}.game-panel{padding:10px}.map-title{color:#ffe2a1;font-weight:850;font-size:12px;letter-spacing:1px;margin:0 0 8px}.map-title span{float:right;color:#cbbce5;font-weight:500}#game{width:100%;max-width:960px;margin:auto;overflow:hidden;border:2px solid #bd98e6;border-radius:7px;touch-action:none}#game canvas{display:block;width:100%!important;height:auto!important;image-rendering:pixelated}.hint,footer{text-align:center;color:#bcb0d1;font-size:10px;margin:8px 0 0}.mobile-controls{display:flex;justify-content:space-between;align-items:center;margin-top:9px}.dpad{display:grid;grid-template-columns:repeat(3,36px);grid-template-rows:repeat(2,32px);gap:3px}.dpad button:first-child{grid-column:2}.dpad button:nth-child(2){grid-column:1;grid-row:2}.dpad button:nth-child(3){grid-column:2;grid-row:2}.dpad button:nth-child(4){grid-column:3;grid-row:2}.columns{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:10px}.panel{padding:10px;min-width:0}.panel h3{font-size:11px;letter-spacing:.8px;color:#ffe2a1;border-bottom:1px solid #79639d;padding-bottom:7px;margin:0 0 8px}.menu{display:grid;grid-template-columns:1fr 1fr;gap:5px}.menu button{text-align:left;font-size:11px}.dialogue-body{display:flex;gap:9px;align-items:center}.serene-face{width:68px;height:80px;flex:none;border:2px solid #b48fda;border-radius:6px;background:radial-gradient(circle at 50% 32%,#f2d0b6 0 17%,transparent 18%),linear-gradient(140deg,#d3e9ed,#5a6295);display:flex;align-items:end;justify-content:center;font-size:9px;padding-bottom:4px}.dialogue p{font-size:12px;line-height:1.5}.dialogue>button{float:right}.enemy{display:flex;align-items:center;gap:8px}.enemy img{width:65px;height:65px;object-fit:contain;image-rendering:pixelated}.enemy b,.enemy small{font-size:11px}.enemy small{color:#cfc2e1}.hearts{font-size:22px;color:#ff8fc3;letter-spacing:2px;margin:6px 0}button{background:linear-gradient(#49416f,#252448);border:1px solid #a98bd1;border-radius:6px;color:white;padding:7px 9px;font-weight:700;cursor:pointer}button:active{transform:translateY(1px)}.panel button{font-size:10px;margin-top:6px}.panel p{font-size:11px;line-height:1.4;color:#e2d8f0}.panel small{font-size:10px;color:#c7badc}.modal{display:none;position:fixed;inset:0;background:#050713cc;align-items:center;justify-content:center;padding:15px;z-index:10}.modal.show{display:flex}.modal-card{width:min(400px,100%);background:#211d40;border:2px solid #bb96e5;border-radius:10px;padding:16px}.modal-card h2{color:#ffe3a4}.modal-card p{white-space:pre-line;line-height:1.5}.modal-card button{float:right}@media(max-width:720px){body{padding:8px}.columns{grid-template-columns:1fr 1fr}.logo{font-size:19px}.chapter{font-size:9px}}@media(max-width:430px){.columns{grid-template-columns:1fr}.hud{gap:8px}.portrait{width:48px;height:58px}.mobile-controls{align-items:flex-end}.map-title{font-size:10px}}
+</style></head>
+<body><div class="shell">
+<header><div class="logo">✦ AETHERIA <small>BONDS OF DESTINY · v0.3</small></div><div class="chapter">CHAPTER 1 · THE SHATTERED CROWN<br><span>GREENWHISPER TOWN</span></div></header>
+<section class="hud">
+ <div class="portrait">ARIN</div><div class="stats"><b>ARIN · Lv.<span id="level">1</span></b><label>HP <span id="hpText">40/40</span></label><div class="bar"><i id="hpBar"></i></div><label>MP <span id="mpText">20/20</span></label><div class="bar mp"><i id="mpBar"></i></div><label>EXP <span id="xpText">0/30</span></label><div class="bar xp"><i id="xpBar"></i></div></div><div class="gold">◉ <span id="gold">120</span> G</div>
+</section>
+<section class="game-panel"><div class="map-title">🌸 GREENWHISPER TOWN <span>Day 1 · Sunny</span></div><div id="game"></div><div class="mobile-controls"><div class="dpad"><button data-dir="up">▲</button><button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button></div><div><button id="talk">TALK / INTERACT</button><button id="attack">ATTACK</button></div></div><p class="hint">WASD / Arrows: Move · E: Talk · Space: Attack · I: Bag · Q: Quest</p></section>
+<section class="columns">
+ <article class="panel"><h3>✦ MENU</h3><div class="menu"><button data-menu="Bag">🎒 Bag</button><button data-menu="Equipment">⚔ Equipment</button><button data-menu="Skills">✧ Skills</button><button data-menu="Status">♙ Status</button><button data-menu="Quest">▤ Quest Log</button><button data-menu="Relationship">♥ Relationship</button><button data-menu="Save">▣ Save</button></div></article>
+ <article class="panel dialogue"><h3>♥ SERENE · DIALOGUE</h3><div class="dialogue-body"><div class="serene-face">SERENE</div><p id="line">“Hehe... akhirnya kita sampai juga di Greenwhisper Town! Tempat ini indah, kan, Arin?”</p></div><button id="continue">Continue ▾</button></article>
+ <article class="panel"><h3>⚔ FIELD BATTLE</h3><div class="enemy"><img src="assets/slime.png" alt="Green Slime"><div><b>Forest Slime · Lv.1</b><div class="bar"><i id="enemyBar"></i></div><small id="battleLog">A slime is wandering nearby.</small></div></div><button id="potion">Use Potion ×<span id="potions">2</span></button></article>
+ <article class="panel"><h3>♥ RELATIONSHIP</h3><b>Serene</b><div class="hearts" id="hearts">♥♡♡♡♡</div><small id="bond">Friendship · 10/100</small><button id="gift">Give Potion (+8)</button></article>
+ <article class="panel"><h3>▤ QUEST LOG</h3><b>A New Friend</b><p id="quest">Meet Serene near the town fountain.</p><small>Reward: 30 EXP · 20 G</small></article>
+ <article class="panel"><h3>🎒 INVENTORY</h3><p>🧪 Potion ×<span id="potions2">2</span>　🍎 Apple ×3　🌿 Herb ×2</p><small>⚔ Traveler Sword · 🛡 Cloth Tunic</small></article>
+</section><footer>AETHERIA · Original pixel-art RPG prototype · Phaser 3</footer></div>
+<div id="modal" class="modal"><div class="modal-card"><h2 id="modalTitle"></h2><p id="modalText"></p><button id="close">Close</button></div></div>
+<script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js"></script><script>
+(()=>{
+const W=640,H=360;
+class World extends Phaser.Scene{
+ constructor(){super('world');this.player={x:10,y:10,hp:40,max:40,mp:20,maxmp:20,level:1,xp:0,next:30,gold:120,potions:2};this.bond=10;this.met=false;this.enemyHp=18;this.enemyAlive=true}
+ preload(){this.load.spritesheet('tiles','data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAAAQCAYAAADeWHeIAAAB00lEQVR4nGNMnx3xn4ECkCRrSol2hrJrmhTp1+BdRJF+jmsGeOUfPHrCoCAng1Ne6dZZvPovffzNoMfPilN+uuh7vPoJgcgvnynSz0KR7mEC1NVVcMo9ePQEp/zNm3cYGBgYGEwVpXHqv3ThAU750/efwtlimnzEOBUOXl3/BGcbq4uSpBcGzt58PZoABhswN0CNzJMXXtPUPiYYQ01JgiKDJCRlKXbMKKA/gJcAt+69oMigF88fE61WQlIWRb2/uz5Zdm7ceRGF32c1gYFL+iNDxup6sswbiYCkKuDZq68MUmLcFFuKnljQI5JcUHSsgCrmDCSgdZGPDkhKANSI/OEIkBtz5MgPJBhtBDIgWvPkyg80OHuT/FJjWCcAYtoEDx49IWgOPjVfPv4mqP8SPjXk9eDg4NaLrxTpH9YJgJg2Ab5BHmKA0o+XeOUJDQQdJdIecwNRrO0DNQnKqmUmwkqoA0a7iZQBWjUO6VYCENNN1NLEPaIGA9euk9+g6vfyYuDkNh/tJiIBvAnAXkeZ4eCVu/RyC0WRSwwo3LaNgYFhG03tGGoAbxVAbuSPFvdDB5BVBbx+8plBVIYXpzwpo4KjAAKQJ3foCchqBOKL/FEwtAAAL/qMQKRC3SkAAAAASUVORK5CYII=',{frameWidth:16,frameHeight:16});this.load.spritesheet('arin','data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAACACAYAAACoVi+eAAAEIElEQVR4nO2cv2sUQRTHXw7tU2hhJwRJ0DQSIggxCQQUSyGQCDGFGg5SpBHi36CQJkXg8EdhCiMIlkcCgjFCIGJnRBFBCCJoCvuAa6Eb5/Z2Zt7Oe7O3p99Pl9udN2/em9kL3IclAkBCD/fG82fOJdnPtnd32OM7TWj+rAXmBS8ySegcMWNz56hJgnOuc7DFiBmbe91ZIG6CkoXEbIBG/tYCcYKfPn6scDJF54gZm5O/94i5ePd9P3hsGQ3wwclfVKDYSBqghbVARb9BqvaVr5W/M8iPVw/Y27p35EbhAhU5NiEN0Mj/CDfA1dvP6PGdK9a/Q2g26ux7e0d2RHOF5u/tCqcLIbsnG9u3AI05bLhiOx/SZ6/dY21R7n1ZzMSy3dQojkb+3m+xqfU+0XUXsRtAJM/fWaCZvS1nEElxuDEkc2jkz35I5wVbnh+jhZVNbog2Zva2aOPkKZpa76Mnlz6x5gwlNH9rgZbGZ73bemFlk5bnx2h68SMnRyfaDdDKv2P/SRdZQCfJLZCZ/MWth84ACyubtHb3pnJaMjTzZz2Dvn32HaFiXc4uYOPCdeu96QL6V+cKzWEiyb+tQJytn2V68T59+Jok/Sd6gv5f0WyAdv6lP4MkC4iRj4+WHbQ0PpvcevGorYpDg19yk3vz9vnhvf2rc6JdpEE2/6HBiYSIqLa/1pKreY3o9zps+bcUKK84muQ1YGhwIqntrx0mmn6WXk8/4zQgRv6qR8y3e2I3QEpe/t6EhydHk5/vj+Zeqw0cEBHR66cvgxdu7pY0njlfbeAgOH5e7BRzjuzxM7FeGJ4cLfxQLLKQbomfe8RCghcZ103xcwsUuqW547opPusZFCuhfyE+AEAE/CAP8IPgB8EPEo+FH2QBfpAH+EEKVLpAVQAF8gDDzHO/cwdxJwkpThkN0Mjf6wf5LLBmox6sp8RsAJFO/iw/yDZJs1EX+0ExG0Akz9/507Opp+RNouUHNRt1ulxvtF37u4Awe0Qj/8r4QbEa4IoFP8gD/CAF4AfBD4If1AL8oJKBH0Twg0TADzKAH2QAPwh+UDnx4Qd5xsEPEsYHAIiAH+QBfhD8IPhB4rHwgyzAD/IAP0gB9g+HRO63tYS+X6NMQvIvVKDYVLEBlT5iVUClQN1wvFwEvz+Ii0RP4RC7ASI/yIemgWEjZgOC/aDt3Z2epfHZJP1ZOPbra2yE+kFa+XfMDyq7AfCDMsAPKgn4QfCD4Ae1AD+oZOAHEfwgEfCDDOAHGcAPgh9UTnz4QZ5x8IOE8QEAIuAHeYAfBD8IfpB4LPwgC/CDPMAPUgB+0B/gBwVS6SNWBeAHEfwgL/CDHMAPgh/EA35QBvhBJQE/CH4Q/KAW4AeVDPwggh8kAn6QAfwgA/hB8IPKiQ8/yDMOfpAw/n/PL+5XZvUwEtJDAAAAAElFTkSuQmCC',{frameWidth:24,frameHeight:32});this.load.spritesheet('serene','data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAACACAYAAACoVi+eAAAEGElEQVR4nO2cv2tTURTHb6S4WKQ0IFoDmSRB5452chEXCy06dHTo2M2/oZujQ0ehFR1cSqE4FEOnLE7F0i4FsaVgkBA7iPAc2gfJy33nnHfPuXl9+P1AoW1yz/3ee/JefrwPcQ4ADTXpHb8d/kyy/2u36uLxZROaX7RAX/Eik4TOEbO2dI4bmuKS2yXk1YhZW3o7uUHSgJqFxGyARf7cDZIWb87MFrp/yBwxa3P52UOM4+RXL2jcJBoggctPblAarkxCG+CcTf7cDWq36rUi4UKecWI2wCr/FDWo0e8UjCWn3arXihw2IQ2wyC8+By2vbZB/h9Dod8Q/WkLzs10ZdD+xXZ6efx70gm649vLahvvw5pXL+9tijjyo2uSkvfNBcvPkMxviT/OJm70zXcoCKCzys4fY+6l7qtspeucD0TlIej8f2vzkBu12T8kiw/8/2zkIWkTMBljkJ5/F8or5uPv0YeHDYLd76tzcZe0Xf0/JOc92DpKQOXy1fOTVzt2gre2jKK9c87BugFV+9VuNUCbdgFC8GzQc/taP8t9uFMUyv+gctHj/kWqSLNkF/J4Lf78lQZN/bIPKeOhbNsA6/8TPQVU596SMPIK2to+Sl88ejD1brK6sexf19t3ra/WhfTZ/mntvczzr8JqodYxskG9zLPE1YHVlPdnbvPw9DSoNnyVG/okeYrEbEAP2WWx+aSH3nJHe1v34xWThvrnmlxYSi/rUOihyJw4pWGQhVanvPcRCd1s6rkr1vRsU+pCWjqtSfbaQpBuac0TV6wMAVMAPYoAfBD8IfpB6LPwgAvhBDPCDlJAbpAknIXYDLPKXdl3MufgNsIA0zIoUum4vGq3yk48g6SQhmzOJBljkJzeodz5IOLur0e8E6ykxG+CcTX6RH5Q3SaPfUftBMRvgnD4/+aH9iJ7imcRCT0lrf7/9eOy2dAGLRYteYZH/+vhBkRrgq+UDflAg8IMY4AcxwA9igB/EAD+IAX6Qgx+kAn4QA/wgBvhBTH34Qcw4+EHMOPhByvoAABXwgxjgB8EPgh+kHgs/iAB+EAP8ICXkxx3ZcNRl4pDv12jOzEZVYCzyi6+sxiB2AywoVaCqAiYbVFZ3raDym2yQRk+RELsBKj+IQ+MHSYnZgODvD2q36rWvxz23f3Hs9i+OvSdQi+8P4ghtgFX+0vygdqte29o+StLr8vj+IAb4QRmqco0efhAD/CAG+EEM8IMY4Ac5+EEq4AcxwA9igB/E1IcfxIyDH8SMgx+krA8AUAE/iAF+EPwg+EHqsfCDCOAHMcAPUgI/6Ar4QYHAD2KAH+TgB7HADyKAHwQ/SAb8oAzwgyYE/CAG+EEM8IMY4AcxwA9y8INUwA9igB/EAD+IqQ8/iBkHP4gZBz9IWf+/5x9I0CdkRxvBKgAAAABJRU5ErkJggg==',{frameWidth:24,frameHeight:32});this.load.spritesheet('slime','data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAAAYCAYAAABZY7uwAAABUUlEQVR4nO1WPQ5BQRAe4gAKlZpExDF0arSO4BUqiYREpeAIWtQ6xxCR6FUKN6CSPPtmdmd/ZiWyX6J5M/P9zLObB5CQkJCQkJDwpyj92gAAwOw2flG1RXPzU48scakAOt5YOiZebVEygMrdrtULPZfHPaiGDhQ3KSgZgMMdQ4PDXXYlx57bvDETN7eOIaR/dEEccm5dRd5EfnZYnZAz88YanefA139hQbEDAABkvQPsnivrGobQ/isc0ax3ADja17hYH/tONS58/BuPGIBcAPWS9O2j4ONfuyCJAPvl2WpWravzIXzp+goLkgzQGnXR+4nSoJ5TPJi+r/+vBcUIgJn4cKk/zhxH18c/esSkArj2huB29U/eQRIBrtvT15fqfnk2zmE9Ko+rH05/QQj7mw6mHStiTgDTMcTgyuvjnxSUCuCiI8XL0Qnypl0CxIKv/zfCsCzXvgEFLgAAAABJRU5ErkJggg==',{frameWidth:24,frameHeight:24})}
+ create(){
+  this.physics.world.setBounds(0,0,960,576);
+  for(let y=0;y<36;y++)for(let x=0;x<60;x++){let f=0;if(y===17||x>=28&&x<=31&&y>=11&&y<=23)f=1;if(x>37&&y>23)f=2;this.add.image(x*16+8,y*16+8,'tiles',f).setOrigin(.5)}
+  // Decorative trees, houses, fountain and stalls
+  for(const [x,y] of [[3,4],[4,4],[5,4],[50,4],[51,4],[52,4],[4,29],[5,29],[6,29],[48,29],[49,29],[50,29],[12,5],[13,5],[42,7],[43,7]])this.add.image(x*16+8,y*16+8,'tiles',6).setDepth(y*16+8).setScale(1.5);
+  for(const [x,y] of [[12,9],[13,9],[14,9],[40,10],[41,10],[42,10]]){this.add.image(x*16+8,y*16+8,'tiles',5).setDepth(y*16+8).setScale(1.4);this.add.image(x*16+8,y*16+8,'tiles',4).setDepth(y*16+9)}
+  // fountain
+  this.add.rectangle(30*16,17*16,46,38,0x687a9a).setDepth(280);this.add.rectangle(30*16,17*16,32,24,0x58bde4).setDepth(281);this.add.circle(30*16,17*16,5,0xd7f8ff).setDepth(282);
+  this.add.rectangle(44*16,13*16,70,38,0x9a6846).setDepth(210);this.add.rectangle(44*16,12*16,70,13,0x8b5cba).setDepth(211);
+  this.anims.create({key:'arin-down',frames:this.anims.generateFrameNumbers('arin',{start:0,end:2}),frameRate:7,repeat:-1});
+  this.anims.create({key:'arin-up',frames:this.anims.generateFrameNumbers('arin',{start:3,end:5}),frameRate:7,repeat:-1});
+  this.anims.create({key:'arin-left',frames:this.anims.generateFrameNumbers('arin',{start:6,end:8}),frameRate:7,repeat:-1});
+  this.anims.create({key:'arin-right',frames:this.anims.generateFrameNumbers('arin',{start:9,end:11}),frameRate:7,repeat:-1});
+  this.anims.create({key:'serene-idle',frames:this.anims.generateFrameNumbers('serene',{start:0,end:2}),frameRate:4,repeat:-1});
+  this.anims.create({key:'slime-idle',frames:this.anims.generateFrameNumbers('slime',{start:0,end:2}),frameRate:5,repeat:-1});
+  this.serene=this.physics.add.sprite(30*16+24,17*16-18,'serene',0).setDepth(300).setScale(1.1);this.serene.play('serene-idle');
+  this.playerSprite=this.physics.add.sprite(10*16,17*16+10,'arin',0).setDepth(300).setScale(1.1);this.playerSprite.play('arin-down');this.playerSprite.setCollideWorldBounds(true);
+  this.slime=this.physics.add.sprite(50*16,25*16,'slime',0).setDepth(400).setScale(1.4);this.slime.play('slime-idle');
+  this.cameras.main.setBounds(0,0,960,576);this.cameras.main.startFollow(this.playerSprite,true,.08,.08);this.cameras.main.setZoom(1.0);
+  this.keys=this.input.keyboard.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT,E,SPACE,I,Q');
+  this.lastMove=0;this.add.text(14,12,'GREENWHISPER TOWN',{fontFamily:'monospace',fontSize:'12px',color:'#fff2bd',stroke:'#31234d',strokeThickness:3}).setScrollFactor(0).setDepth(1000);
+  this.input.on('pointerdown',p=>{let b=this.cameras.main.getWorldPoint(p.x,p.y);let dx=Math.sign(b.x-this.playerSprite.x),dy=Math.sign(b.y-this.playerSprite.y);if(Math.abs(b.x-this.playerSprite.x)>Math.abs(b.y-this.playerSprite.y))dy=0;else dx=0;this.tryMove(dx,dy)});
+  this.updateUI();
+ }
+ tryMove(dx,dy){if(!dx&&!dy)return;let nx=this.playerSprite.x+dx*16,ny=this.playerSprite.y+dy*16;let tx=Math.floor(nx/16),ty=Math.floor(ny/16);if(tx<1||ty<1||tx>58||ty>34)return;
+  // prevent stepping into fountain and buildings
+  if((tx>=28&&tx<=32&&ty>=15&&ty<=19)||(tx>=11&&tx<=15&&ty>=8&&ty<=11)||(tx>=39&&tx<=43&&ty>=9&&ty<=12))return;
+  this.playerSprite.setPosition(nx,ny);let dir=dx<0?'left':dx>0?'right':dy<0?'up':'down';this.playerSprite.play('arin-'+dir,true);this.playerSprite.setDepth(ny+20);
+ }
+ interact(){let d=Phaser.Math.Distance.Between(this.playerSprite.x,this.playerSprite.y,this.serene.x,this.serene.y);if(d>65){this.say('Serene is near the fountain. Walk closer to talk with her.');return}
+  if(!this.met){this.met=true;this.bond=18;this.player.xp+=30;this.player.gold+=20;this.levelCheck();$('quest').textContent='Completed! You met Serene.';this.say('Serene: “Hehe! Saya Serene. Gembira dapat berkenalan dengan awak, Arin. Jom kita teroka bandar ini bersama!”');this.logBattle('Quest complete! +30 EXP · +20 G');}
+  else{this.bond=Math.min(100,this.bond+2);this.say('Serene: “Arin, saya suka mengembara bersama awak. Terima kasih kerana menemani saya. ♡”');}
+  this.updateUI();
+ }
+ say(t){$('line').textContent=t}
+ levelCheck(){while(this.player.xp>=this.player.next){this.player.xp-=this.player.next;this.player.level++;this.player.next=Math.floor(this.player.next*1.5);this.player.max+=8;this.player.hp=this.player.max;this.player.maxmp+=3;this.player.mp=this.player.maxmp;}}
+ attack(){if(!this.enemyAlive){this.say('The forest slime has already been defeated.');return}let d=Phaser.Math.Distance.Between(this.playerSprite.x,this.playerSprite.y,this.slime.x,this.slime.y);if(d>90){this.logBattle('Move closer to the slime in the eastern field.');return}let hit=8+Phaser.Math.Between(0,3);this.enemyHp-=hit;if(this.enemyHp<=0){this.enemyAlive=false;this.slime.destroy();this.player.gold+=18;this.player.xp+=20;this.levelCheck();this.logBattle('Victory! +20 EXP · +18 G');}else{this.player.hp=Math.max(1,this.player.hp-4);this.logBattle('Arin dealt '+hit+' damage. Slime counterattacked!');}this.updateUI()}
+ potion(){if(this.player.potions<=0){this.say('No potions left.');return}this.player.potions--;this.player.hp=Math.min(this.player.max,this.player.hp+20);this.updateUI();this.say('Potion used. HP restored.')}
+ updateUI(){let p=this.player;$('level').textContent=p.level;$('hpText').textContent=p.hp+'/'+p.max;$('mpText').textContent=p.mp+'/'+p.maxmp;$('xpText').textContent=p.xp+'/'+p.next;$('gold').textContent=p.gold;$('hpBar').style.width=p.hp/p.max*100+'%';$('mpBar').style.width=p.mp/p.maxmp*100+'%';$('xpBar').style.width=p.xp/p.next*100+'%';$('potions').textContent=p.potions;$('potions2').textContent=p.potions;$('bond').textContent=(this.bond>=75?'Lover':this.bond>=35?'Close Friend':'Friendship')+' · '+this.bond+'/100';$('hearts').textContent='♥'.repeat(Math.floor(this.bond/20))+'♡'.repeat(5-Math.floor(this.bond/20));$('enemyBar').style.width=Math.max(0,this.enemyHp)/18*100+'%';}
+ logBattle(t){$('battleLog').textContent=t}
+ update(){let now=this.time.now;if(now-this.lastMove>115){let k=this.keys;if(k.LEFT.isDown||k.A.isDown){this.tryMove(-1,0);this.lastMove=now}else if(k.RIGHT.isDown||k.D.isDown){this.tryMove(1,0);this.lastMove=now}else if(k.UP.isDown||k.W.isDown){this.tryMove(0,-1);this.lastMove=now}else if(k.DOWN.isDown||k.S.isDown){this.tryMove(0,1);this.lastMove=now}}
+  if(Phaser.Input.Keyboard.JustDown(this.keys.E))this.interact();if(Phaser.Input.Keyboard.JustDown(this.keys.SPACE))this.attack();if(Phaser.Input.Keyboard.JustDown(this.keys.I))showModal('Inventory','Potion ×'+this.player.potions+' · Apple ×3 · Herb ×2\\nTraveler Sword · Cloth Tunic');if(Phaser.Input.Keyboard.JustDown(this.keys.Q))showModal('Quest Log','Main: A New Friend — '+(this.met?'Completed':'Meet Serene at the fountain')+'\\nSide: Slime Cleanup — defeat the forest slime.')}
+}
+const game=new Phaser.Game({type:Phaser.AUTO,parent:'game',width:640,height:360,pixelArt:true,roundPixels:true,backgroundColor:'#679b58',physics:{default:'arcade',arcade:{debug:false}},scale:{mode:Phaser.Scale.FIT,autoCenter:Phaser.Scale.CENTER_BOTH},scene:[World]});
+function $(id){return document.getElementById(id)}
+function showModal(title,text){$('modalTitle').textContent=title;$('modalText').textContent=text;$('modal').classList.add('show')}
+$('close').onclick=()=>$('modal').classList.remove('show');
+document.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>{let d
